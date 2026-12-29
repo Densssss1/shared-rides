@@ -1,15 +1,14 @@
-# Name of Your System
+# SharedRides
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+SharedRides is a small web system for students and staff commuting to the university. Drivers publish upcoming car rides with a route, pickup areas, departure time, and available seats. Passengers browse matching rides and submit a ride request for a seat, while the system checks the pickup point through Maps Service. Today, this is coordinated in messy group chats: rides fill up without warning, two passengers think they got the last seat, and requests go unanswered until departure. The system keeps seat availability accurate and gives both roles a clear way to track request statuses.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Popiuk Denys, IPZ-33 |
+| **Roles** | Passenger, Driver |
+| **Main use case** | Request Ride |
+| **Entity with a life cycle** | RideRequest: Requested → Accepted, Declined, Cancelled or Expired |
+| **External system** | Maps Service (simulated in Lab 5) |
 
 ## Labs
 
@@ -30,7 +29,8 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | A ride has a fixed number of passenger seats, at least one. Its free seats are its seats minus its accepted ride requests. |
+| BR-2 | A passenger has at most one active ride request (Requested or Accepted) for the same ride. |
+| BR-3 | A driver can accept a ride request only while the ride has at least one free seat. |
+| BR-4 | A passenger can cancel their own ride request only while its status is Requested or Accepted. |
+| BR-5 | A ride request that gets no answer before the ride departs expires, so that it does not stay pending after departure. |
